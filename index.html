@@ -378,6 +378,7 @@ body{background:radial-gradient(900px 420px at 100% -5%,#DDF5F1 0,transparent 60
 .tgt{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}.tgt select{border:1px solid var(--line);border-radius:10px;padding:6px 8px}
 @media (max-width:980px){.k5{grid-template-columns:1fr 1fr}.mapr{grid-template-columns:1fr;gap:4px}.mc{text-align:right}.rp{padding:14px}.rp-k{grid-template-columns:1fr 1fr}.rp-d{display:block;overflow-x:auto}}
 @media print{.rp-k{grid-template-columns:repeat(5,1fr)!important}.rp{border:none;padding:0}.rp-k div,.pill,.stk i,.lgd i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rp table{font-size:11.5px}.rp-t{page-break-inside:auto}.rp-dn{page-break-after:avoid}}
+.gate .school{margin:-6px 0 14px;font-size:20px;font-weight:800;color:#14837D;line-height:1.5}.gate .school small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
 </style></head><body><script>const I = {
   dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.3 0 4 1.5 4.6 4"/></svg>',
@@ -498,19 +499,20 @@ const INDX = Object.fromEntries(IND.map(i => [i.code, i]));
 /* ===== شاهِد: شواهد التقويم المدرسي ===== */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEY = 'shahid-v3';
+const KEY = 'shahid-v4';
 const cd = c => '\u2066' + c + '\u2069';
 const MARK = (s = 46) => `<svg class="mark" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#C9A15A"/><path d="M15 11h13l6 6v20H15z" fill="#fff"/><path d="M28 11v6h6" fill="none" stroke="#C9A15A" stroke-width="1.6"/><path d="M19.5 27l3.5 3.5 6.5-7" fill="none" stroke="#1E6F68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-const NAMES = ['هيفاء العتيبي', 'نورة الحربي', 'أمل الجهني', 'سارة المطيري', 'ريم القحطاني', 'منيرة الشهري', 'عبير الزهراني', 'هند الرشيدي', 'لمياء الغامدي', 'أسماء العنزي', 'مها الدوسري', 'خلود السبيعي', 'جواهر البلوي', 'فاطمة الصاعدي', 'وعد المالكي', 'رهف الحازمي', 'بشاير الشمري', 'عائشة الأحمدي', 'نوال الجابري', 'دلال العمري', 'تهاني المحمدي'];
-const SUBJ = ['اللغة العربية', 'الرياضيات', 'العلوم', 'اللغة الإنجليزية', 'الدراسات الإسلامية', 'الدراسات الاجتماعية', 'المهارات الرقمية', 'التربية الفنية', 'التربية البدنية', 'المهارات الحياتية', 'التفكير الناقد', 'اللغة العربية', 'الرياضيات', 'العلوم', 'اللغة الإنجليزية', 'الدراسات الإسلامية', 'الرياضيات', 'العلوم', 'اللغة العربية', 'اللغة الإنجليزية', 'الدراسات الإسلامية'];
+const NAMES = ['حصة السبيعي', 'رنا الشغرود', 'منال الحسين', 'فاطمة القرني', 'مها آل عمار', 'منال العميقان', 'أشواق الموسى', 'فاطمة الداود', 'شريفه الحبر', 'منال الرزيقي', 'أحلام التميمي', 'فاطمة النويشر', 'جواهر العجمي', 'سارة الضفيان', 'هيا الجميعة', 'منى الحربي', 'الجوهرة العيد', 'منيرة السعيدان', 'نوال الحسين', 'سارة المسعود', 'سامية لصف'];
+const SUBJ = NAMES.map(() => '');
+const SCHOOL = { name: 'المتوسطة والثانوية الثالثة', office: 'حوطة بني تميم والحريق', region: 'منطقة الرياض' };
 const AVC = ['#1E6F68', '#9A7533', '#34507A', '#B5473A', '#2E7D5B', '#5B4FA0', '#2E6170'];
 
 /* ---------- البيانات ---------- */
 const TYPES = { img: 'صور', pdf: 'ملف PDF', doc: 'خطة أو تقرير', lnk: 'رابط', srv: 'استبانة', vid: 'مقطع فيديو' };
-const ADM = { name: 'أ. غدير السلمي', role: 'المساعدة الإدارية', c: '#34507A' }, PRN = { name: 'أ. مديرة المدرسة', role: 'مديرة المدرسة', c: '#C9A15A' };
+const ADM = { name: 'إدارة المدرسة', role: 'الشؤون الإدارية', c: '#34507A' }, PRN = { name: 'أ. هيا زيد السبيعي', role: 'مديرة المدرسة', c: '#C9A15A' };
 // الجهة المعنية بالمؤشر: المعلمات (t)، أو الإدارة (a)، أو معلمات تخصص محدد
-const OWN = code => { const s = code.slice(0, 3); if (['1-1', '1-3', '1-4', '4-1', '4-2'].includes(s)) return 'a'; if (code === '3-1-1-1' || code === '3-1-1-4') return 'اللغة العربية'; if (code === '3-1-1-2' || code === '3-1-1-5') return 'الرياضيات'; if (code === '3-1-1-3' || code === '3-1-1-6') return 'العلوم'; return 't'; };
+const OWN = code => { const s = code.slice(0, 3); if (['1-1', '1-3', '1-4', '4-1', '4-2'].includes(s)) return 'a'; return 't'; };
 const forT = (code, tid) => { const o = OWN(code); return o === 't' || o === T(tid).subj; };
 const POOL = {
   '1-2': ['برنامج «قيمنا هويتنا» في الطابور الصباحي', 'خطة النشاط الإثرائي للفصل الأول', 'متابعة الانضباط الصفي'],
@@ -541,7 +543,7 @@ const saveS = () => { try { sessionStorage.setItem('shahid-s', JSON.stringify(S)
 
 /* ---------- أدوات ---------- */
 const T = id => D.T.find(t => t.id === +id);
-const who = by => by === 'a' ? { name: ADM.name, sub: 'الإدارة', c: ADM.c } : by === 'p' ? { name: PRN.name, sub: 'الإدارة', c: PRN.c } : { name: T(by.slice(1)).name, sub: T(by.slice(1)).subj, c: T(by.slice(1)).c };
+const who = by => by === 'a' ? { name: ADM.name, sub: 'الإدارة', c: ADM.c } : by === 'p' ? { name: PRN.name, sub: 'الإدارة', c: PRN.c } : { name: T(by.slice(1)).name, sub: 'معلمة', c: T(by.slice(1)).c };
 const ini = n => n.replace(/^أ\.\s*/, '').split(' ').map(w => w.replace(/^ال/, '')[0]).slice(0, 2).join(' ');
 const av = u => `<span class="av" style="background:${u.c}">${ini(u.name)}</span>`;
 const hij = ts => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long' }).format(ts); } catch (e) { return new Date(ts).toLocaleDateString('ar'); } };
@@ -597,12 +599,12 @@ const TITLES = { rep: 'تقرير الإنجاز', dash: 'لوحة إنجاز ش
 function render() {
   if (!S.role) return gate();
   const r = location.hash.slice(1).split('/')[0] || NAV[S.role][0][0], v = NAV[S.role].some(x => x[0] === r) ? r : NAV[S.role][0][0];
-  const user = S.role === 'p' ? PRN : S.role === 'a' ? ADM : { name: T(S.tid).name, role: 'معلمة ' + T(S.tid).subj, c: T(S.tid).c };
+  const user = S.role === 'p' ? PRN : S.role === 'a' ? ADM : { name: T(S.tid).name, role: 'معلمة', c: T(S.tid).c };
   const un = myNotes().filter(n => !n.read).length, ttl = v === 'mine' && S.role === 'a' ? 'شواهد الإدارة' : TITLES[v];
   document.body.innerHTML = `<div class="shell"><aside class="side"><div class="brand">${MARK(40)}<div><b>شاهِد</b><small>شواهد التقويم المدرسي</small></div></div>
     <nav class="nav">${NAV[S.role].map(([k, t, ic]) => `<a href="#${k}" class="${k === v ? 'on' : ''}">${I[ic]}<span>${t}</span></a>`).join('')}</nav>
     <div class="side-foot"><div class="who">${av(user)}<div><b>${esc(user.name)}</b><small>${esc(user.role)}</small></div></div><button class="lnk" id="sw">تبديل الحساب</button><div class="sig">تصميم: Research by Eman</div></div></aside>
-    <main class="main"><header class="top"><div><h1 class="disp">${ttl}</h1><div class="sub">${hijFull(Date.now())}</div></div><span class="sp"></span>${S.role === 'p' ? `<button class="ib" id="bell" aria-label="التنبيهات">${I.bell}${un ? `<span class="dot">${un}</span>` : ''}</button>` : ''}</header><div class="page" id="pg"></div></main></div>
+    <main class="main"><header class="top"><div><h1 class="disp">${ttl}</h1><div class="sub">${SCHOOL.name} · ${hijFull(Date.now())}</div></div><span class="sp"></span>${S.role === 'p' ? `<button class="ib" id="bell" aria-label="التنبيهات">${I.bell}${un ? `<span class="dot">${un}</span>` : ''}</button>` : ''}</header><div class="page" id="pg"></div></main></div>
     <nav class="bnav">${NAV[S.role].map(([k, t, ic]) => `<a href="#${k}" class="${k === v ? 'on' : ''}">${I[ic]}<span>${t.split(' ')[0]}</span></a>`).join('')}<a href="#" id="sw2">${I.out}<span>الحساب</span></a></nav>
     <button class="gfab" id="gfab" aria-label="المرشد الذكي"><span class="gm">${I.spark}</span><b>المرشد الذكي</b></button><div id="printArea"></div>`;
   $('#sw').onclick = $('#sw2').onclick = e => { e.preventDefault(); S.role = null; saveS(); location.hash = ''; render(); };
@@ -614,13 +616,13 @@ addEventListener('hashchange', render);
 /* ---------- البوابة ---------- */
 function gate() {
   document.body.innerHTML = `<div class="gate"><section class="gate-l"><div class="brand">${MARK()}<div><b>شاهِد</b><small>التقويم المدرسي</small></div></div>
-   <h1>منصة شواهد<br>التقويم المدرسي</h1><p class="lede">العام الدراسي ${(() => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { year: 'numeric' }).format(Date.now()); } catch (e) { return '1448 هـ'; } })()}</p>
+   <h1>منصة شواهد<br>التقويم المدرسي</h1><p class="school">${SCHOOL.name}<small>${SCHOOL.region} · ${SCHOOL.office}</small></p><p class="lede">العام الدراسي ${(() => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { year: 'numeric' }).format(Date.now()); } catch (e) { return '1448 هـ'; } })()}</p>
    <div class="dtiles">${FW.map((d, k) => `<div class="dtile" style="--c:${d.c}"><span class="dti">${I[['admin', 'teach', 'target', 'layers'][k]]}</span><b>${d.n}</b><small>${d.st.length === 2 ? "معياران" : d.st.length + " معايير"} · ${IND.filter(i => i.dom === d.id).length} مؤشرًا</small></div>`).join('')}</div>
    <div class="gate-sig">تصميم: Research by Eman</div></section>
    <section class="gate-r"><h2>الدخول</h2><p>اختاري نوع الحساب.</p>
    <button class="rolec p" data-r="p"><span class="ri">${I.crown}</span><span><b>المديرة</b><small>عرض الشواهد مصنفة حسب المؤشرات، ومتابعة اكتمالها، وطباعتها</small></span><span class="go">←</span></button>
    <button class="rolec" data-r="t"><span class="ri">${I.teach}</span><span><b>المعلمة</b><small>رفع الشواهد وربط كل شاهد بمؤشره</small></span><span class="go">←</span></button>
-   <label class="tpick"><span class="muted">الدخول باسم:</span><select id="tsel">${D.T.map(t => `<option value="${t.id}" ${t.id === S.tid ? 'selected' : ''}>${t.name}، ${t.subj}</option>`).join('')}</select></label>
+   <label class="tpick"><span class="muted">الدخول باسم:</span><select id="tsel">${D.T.map(t => `<option value="${t.id}" ${t.id === S.tid ? 'selected' : ''}>${t.name}</option>`).join('')}</select></label>
    <button class="rolec" data-r="a"><span class="ri">${I.admin}</span><span><b>الإدارية</b><small>شواهد التخطيط والتطوير المؤسسي والبيئة المدرسية</small></span><span class="go">←</span></button></section></div>`;
   $$('.rolec').forEach(b => b.onclick = () => { S.role = b.dataset.r; S.tid = +$('#tsel').value; saveS(); location.hash = NAV[S.role][0][0]; render(); });
 }
@@ -644,12 +646,12 @@ const bindRows = pg => $$('[data-ev]', pg).forEach(b => b.onclick = () => viewMo
 let repF = '';
 function repHTML(dom, st) {
   const doms = FW.filter(d => !dom || d.id === dom), L = IND.filter(i => doms.some(d => d.id === i.dom)), c = countLv(L);
-  return `<div class="rp"><div class="rp-h"><div><h2>تقرير إنجاز شواهد التقويم المدرسي</h2><p>${dom ? 'مجال ' + doms[0].n : 'المجالات الأربعة'} · العام الدراسي ${hijFull(Date.now()).split(' ').slice(-2).join(' ')} · تاريخ التقرير ${hijFull(Date.now())}</p></div>${ring(pct(L), '#14837D', 84)}</div>
+  return `<div class="rp"><div class="rp-h"><div><h2>تقرير إنجاز شواهد التقويم المدرسي</h2><p><b>${SCHOOL.name}</b> · ${SCHOOL.office} · ${SCHOOL.region}<br>${dom ? 'مجال ' + doms[0].n : 'المجالات الأربعة'} · العام الدراسي ${hijFull(Date.now()).split(' ').slice(-2).join(' ')} · تاريخ التقرير ${hijFull(Date.now())}</p></div>${ring(pct(L), '#14837D', 84)}</div>
    <div class="rp-k">${LVK.map(k => `<div style="--pc:${LV[k][1]};--pb:${LV[k][2]}"><b>${c[k]}</b><span>${LV[k][0]}</span></div>`).join('')}<div style="--pc:#14837D;--pb:#E3F5F2"><b>${D.E.filter(e => doms.some(d => d.id === INDX[e.code].dom)).length}</b><span>إجمالي الشواهد</span></div></div>
    ${legend()}
    <table class="rp-d"><thead><tr><th>المجال</th><th>المؤشرات</th><th>توزيع الحالات</th><th>مكتمل</th><th>قريب</th><th>جزئي</th><th>لم يُنجز</th><th>الإنجاز</th></tr></thead><tbody>${doms.map(d => { const l = IND.filter(i => i.dom === d.id), k = countLv(l); return `<tr><td><b style="color:${d.c}">${d.n}</b></td><td>${l.length}</td><td style="min-width:140px">${stack(l)}</td><td>${k.full}</td><td>${k.near}</td><td>${k.part}</td><td>${k.none}</td><td><b>${pct(l)}%</b></td></tr>`; }).join('')}</tbody></table>
    ${doms.map(d => `<h3 class="rp-dn" style="--c:${d.c}">${d.n}</h3>${d.st.map(s => { const l = s.ind.filter(([c]) => !st || lvl(c) === st); return l.length ? `<table class="rp-t"><caption>معيار ${s.n} <small>· ${pct(IND.filter(i => i.st === s.id))}%</small></caption><thead><tr><th style="width:78px">الرقم</th><th>المؤشر</th><th style="width:70px">الشواهد</th><th style="width:150px">الحالة</th></tr></thead><tbody>${l.map(([c, t]) => `<tr><td class="cd">${cd(c)}</td><td>${esc(t)}</td><td>${evOf(c).length} من ${TGT()}</td><td>${pill(c)}</td></tr>`).join('')}</tbody></table>` : ''; }).join('')}`).join('')}
-   <div class="rp-f"><span>مديرة المدرسة: ..........................</span><span>التوقيع: ..........................</span></div><div class="rp-sig">منصة شاهِد · تصميم: Research by Eman</div></div>`;
+   <div class="rp-f"><span>مديرة المدرسة: ${PRN.name}</span><span>التوقيع: ..........................</span></div><div class="rp-sig">منصة شاهِد · تصميم: Research by Eman</div></div>`;
 }
 VIEWS.rep = pg => {
   const dsel = location.hash.split('/')[1] || '';
@@ -666,16 +668,17 @@ function exportXls(dom, st) {
   const doms = FW.filter(d => !dom || d.id === dom), rows = [];
   doms.forEach(d => d.st.forEach(s => s.ind.forEach(([c, t]) => { if (st && lvl(c) !== st) return; const l = evOf(c); rows.push([d.n, s.n, c, t, l.length, TGT(), LV[lvl(c)][0], l.map(e => `${e.title} (${who(e.by).name})`).join(' | ')]); })));
   const cell = v => `<td style="mso-number-format:'\\@';border:1px solid #ccc">${esc(v)}</td>`;
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>تقرير الإنجاز</x:Name><x:WorksheetOptions><x:DisplayRightToLeft/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body dir="rtl"><table><tr><th colspan="8" style="font-size:16px">تقرير إنجاز شواهد التقويم المدرسي · ${hijFull(Date.now())}</th></tr><tr>${['المجال', 'المعيار', 'رقم المؤشر', 'نص المؤشر', 'عدد الشواهد', 'المطلوب', 'الحالة', 'الشواهد'].map(h => `<th style="background:#DDF3E8;border:1px solid #ccc">${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(cell).join('')}</tr>`).join('')}</table></body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>تقرير الإنجاز</x:Name><x:WorksheetOptions><x:DisplayRightToLeft/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body dir="rtl"><table><tr><th colspan="8" style="font-size:16px">تقرير إنجاز شواهد التقويم المدرسي · ${SCHOOL.name} · ${hijFull(Date.now())}</th></tr><tr>${['المجال', 'المعيار', 'رقم المؤشر', 'نص المؤشر', 'عدد الشواهد', 'المطلوب', 'الحالة', 'الشواهد'].map(h => `<th style="background:#DDF3E8;border:1px solid #ccc">${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(cell).join('')}</tr>`).join('')}</table></body></html>`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/vnd.ms-excel' })); a.download = 'تقرير-إنجاز-الشواهد.xls'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   toast('جارٍ تنزيل ملف Excel');
 }
 
 /* ---------- كل الشواهد ---------- */
 VIEWS.all = pg => {
-  pg.innerHTML = `<div class="toolbar"><label class="search">${I.search}<input id="q" placeholder="ابحثي بعنوان الشاهد أو رقم المؤشر أو اسم المعلمة" aria-label="بحث"></label><select id="fd" aria-label="المجال"><option value="">كل المجالات</option>${FW.map(d => `<option value="${d.id}">${d.n}</option>`).join('')}</select><select id="fy" aria-label="النوع"><option value="">كل الأنواع</option>${Object.entries(TYPES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div><div class="card" id="al"></div>`;
+  pg.innerHTML = `<div class="toolbar"><label class="search">${I.search}<input id="q" placeholder="ابحثي بعنوان الشاهد أو رقم المؤشر أو اسم المعلمة" aria-label="بحث"></label><select id="fd" aria-label="المجال"><option value="">كل المجالات</option>${FW.map(d => `<option value="${d.id}">${d.n}</option>`).join('')}</select><select id="fy" aria-label="النوع"><option value="">كل الأنواع</option>${Object.entries(TYPES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div><div class="card" id="al"></div>${S.role === 'p' ? '<div style="margin-top:14px"><button class="btn gh sm" id="clr">حذف الشواهد التجريبية والبدء من جديد</button></div>' : ''}`;
   const draw = () => { const q = $('#q').value.trim(), fd = $('#fd').value, fy = $('#fy').value; const L = [...D.E].filter(e => (!fd || INDX[e.code].dom === fd) && (!fy || e.type === fy) && (!q || e.title.includes(q) || e.code.includes(q) || who(e.by).name.includes(q))).sort((a, b) => b.at - a.at); $('#al').innerHTML = `<h3>${L.length} شاهدًا</h3>` + (L.map(eRow).join('') || '<div class="empty">لا نتائج.</div>'); bindRows($('#al')); };
   ['q', 'fd', 'fy'].forEach(i => $('#' + i).oninput = draw); draw();
+  const clr = $('#clr'); if (clr) clr.onclick = () => { if (!clr.dataset.sure) { clr.dataset.sure = 1; clr.textContent = 'تأكيد: حذف كل الشواهد'; clr.style.background = '#D9473C'; clr.style.color = '#fff'; return; } D.E = []; D.NT = []; save(); render(); toast('حُذفت الشواهد، والمنصة جاهزة للبدء'); };
 };
 function viewModal(id) {
   const e = D.E.find(x => x.id === id), u = who(e.by), i = INDX[e.code];
@@ -721,7 +724,7 @@ function indModal(code) {
 /* ---------- شواهدي ---------- */
 VIEWS.mine = pg => {
   const isA = S.role === 'a', u = isA ? ADM : { name: T(S.tid).name, c: T(S.tid).c }, l = myE(), mi = myInd(), gaps = mi.filter(i => !has1(i.code));
-  pg.innerHTML = `<section class="hello"><div style="display:flex;gap:14px;align-items:center">${av(u)}<div><small>${greet()}</small><h2>${u.name}</h2><p>${isA ? 'شواهد الإدارة' : 'معلمة ' + T(S.tid).subj} · ${mi.length} مؤشرًا مرتبطًا بكِ</p></div></div></section>
+  pg.innerHTML = `<section class="hello"><div style="display:flex;gap:14px;align-items:center">${av(u)}<div><small>${greet()}</small><h2>${u.name}</h2><p>${isA ? 'شواهد الإدارة' : 'معلمة'} · ${mi.length} مؤشرًا مرتبطًا بكِ</p></div></div></section>
    <div class="kpis"><div class="kpi">${KI('file', '#1E6F68')}<b>${l.length}</b><span>شواهدي</span></div><div class="kpi">${KI('target', '#6C63B5')}<b>${new Set(l.map(e => e.code)).size}</b><span>مؤشرات أضفت لها</span></div><div class="kpi">${KI('gap', '#D0745A')}<b>${gaps.length}</b><span>مؤشرات مرتبطة بي بلا شواهد</span></div><div class="kpi">${KI('layers', '#C9A15A')}<b>${cover(IND)}%</b><span>إنجاز شواهد المدرسة</span></div></div>
    <div class="toolbar"><button class="btn br" id="add">${I.plus} إضافة شاهد</button><button class="btn gh" id="pr">${I.print} طباعة شواهدي</button></div>
    ${gaps.length ? `<div class="card" style="margin-bottom:14px"><h3>مؤشرات مرتبطة بكِ ما زالت بلا شواهد</h3>${gaps.slice(0, 8).map(i => `<button class="q gq" data-i="${i.code}"><span class="cat-ic" style="background:#FBE3E0;color:#D9473C">${I.gap}</span><div><b>${i.sn}</b><small>${esc(i.t)}</small></div></button>`).join('')}</div>` : ''}
@@ -771,12 +774,12 @@ function printAll(dom) {
   const doms = FW.filter(d => !dom || d.id === dom);
   $('#printArea').innerHTML = `<div class="pr"><div class="pr-h"><div><h1>ملف شواهد التقويم المدرسي</h1>${dom ? 'مجال ' + doms[0].n : 'المجالات الأربعة'} · مؤشرات لها شواهد: ${cover(IND.filter(i => doms.some(d => d.id === i.dom)))}%</div><div style="text-align:left">منصة شاهِد<br>${hijFull(Date.now())}</div></div>
    ${doms.map(d => `<h2 style="color:${d.c};font-size:16px;margin:14px 0 6px">${d.n}</h2>${d.st.map(s => `<h3 style="font-size:13.5px;margin:10px 0 4px">معيار ${cd(s.id)}: ${s.n}</h3><table><thead><tr><th style="width:70px">المؤشر</th><th style="width:38%">نص المؤشر</th><th>الشواهد</th></tr></thead><tbody>${s.ind.map(([c, t]) => { const l = evOf(c); return `<tr><td>${cd(c)}</td><td>${esc(t)}</td><td>${l.map(e => `${esc(e.title)} <small>(${TYPES[e.type]}، ${who(e.by).name})</small>`).join('<br>') || '<b style="color:#93372C">لا توجد شواهد</b>'}</td></tr>`; }).join('')}</tbody></table>`).join('')}`).join('')}
-   <div class="ft"><span>مديرة المدرسة: ..................</span><span>تصميم: Research by Eman</span></div></div>`;
+   <div class="ft"><span>مديرة المدرسة: ${PRN.name}</span><span>تصميم: Research by Eman</span></div></div>`;
   setTimeout(() => print(), 50);
 }
 function printMine() {
   const u = who(me()), l = myE();
-  $('#printArea').innerHTML = `<div class="pr"><div class="pr-h"><div><h1>شواهد التقويم المدرسي</h1><b>${u.name}</b>، ${u.sub}</div><div style="text-align:left">منصة شاهِد<br>${hijFull(Date.now())}</div></div>
+  $('#printArea').innerHTML = `<div class="pr"><div class="pr-h"><div><h1>شواهد التقويم المدرسي</h1><b>${u.name}</b> · ${SCHOOL.name}</div><div style="text-align:left">منصة شاهِد<br>${hijFull(Date.now())}</div></div>
    <table><thead><tr><th>#</th><th>المؤشر</th><th>المعيار</th><th>الشاهد</th><th>النوع</th><th>التاريخ</th></tr></thead><tbody>${l.map((e, k) => `<tr><td>${k + 1}</td><td>${cd(e.code)}</td><td>${INDX[e.code].sn}</td><td>${esc(e.title)}</td><td>${TYPES[e.type]}</td><td>${hijFull(e.at)}</td></tr>`).join('')}</tbody></table>
    <div class="ft"><span>توقيع المعلمة: ..................</span><span>تصميم: Research by Eman</span></div></div>`;
   setTimeout(() => print(), 50);
