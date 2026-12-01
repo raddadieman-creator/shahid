@@ -322,6 +322,31 @@ select optgroup{font-weight:800}
 .hms{margin:4px 0 8px}.hms>small{display:block;color:var(--mut);font-size:12px;margin-bottom:4px}
 .hc em{font-style:normal;font-size:10px;background:rgba(255,255,255,.7);border-radius:99px;padding:0 5px;margin-inline-start:4px}
 .hc em:empty{display:none}
+
+/* واجهة أفتح */
+:root{--ink:#14837D;--ink2:#14837D;--ink3:#0F6E69;--brass:#F2A23A;--brass2:#FFD08A;--bg:#F6FAFB;--sage:#E3F5F2;--line:#E4ECEE}
+body{background:radial-gradient(900px 420px at 100% -5%,#DDF5F1 0,transparent 60%),radial-gradient(800px 380px at -5% 105%,#FFF0DC 0,transparent 55%),radial-gradient(700px 360px at 30% 40%,#EEF0FF 0,transparent 60%),#F6FAFB;background-attachment:fixed}
+.gate-l{background:linear-gradient(150deg,#E0F6F2 0%,#EEF1FF 55%,#FFF2E0 100%)}
+.gate-l::before,.gate-l::after{display:none}
+.gate h1{font-size:clamp(30px,3.2vw,44px);line-height:1.35;color:#10403D;margin:auto 0 22px}
+.dtiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin-bottom:auto}
+.dtile{background:#fff;border-radius:18px;padding:16px;border:1px solid color-mix(in srgb,var(--c) 25%,#fff);box-shadow:0 10px 26px color-mix(in srgb,var(--c) 14%,transparent);display:flex;flex-direction:column;gap:4px}
+.dtile .dti{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c);margin-bottom:6px}
+.dtile .dti svg{width:22px;height:22px}
+.dtile b{color:#1F3437;font-size:16px}.dtile small{color:var(--mut);font-size:13px}
+.rolec.p .ri{background:linear-gradient(135deg,#14837D,#2BB5AA)}
+.hello{background:linear-gradient(115deg,#D9F3EE 0%,#E8EDFF 55%,#FFF0DA 100%);color:var(--txt);border:1px solid #E1ECEC}
+.hello::before{background:rgba(255,255,255,.45)}.hello::after{border-color:rgba(242,162,58,.35)}
+.hello small{color:#3F7470}.hello h2{color:#10403D}.hello p{color:#4B5C5A}
+.hello .av{border-color:#fff}
+.dom{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,#fff),#fff 70%);border-top-width:0;border:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
+.gfab,.gp-h{background:linear-gradient(135deg,#14837D,#2BB5AA)}
+.gfab .gm,.gp-h .gm{background:#F2A23A}
+.btn.br{background:#F2A23A}.btn.br:hover{background:#E08F25}
+.kpi{background:#fff}
+.hc.ok{background:#D4F2EB;color:#0F6E69}.hc.none{background:#FFE3DE;color:#B4453A}
+.dsec>h3::before{border-radius:6px}
+@media (max-width:980px){.dtiles{grid-template-columns:1fr 1fr}.gate h1{margin-top:28px}}
 </style></head><body><script>const I = {
   dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.3 0 4 1.5 4.6 4"/></svg>',
@@ -354,7 +379,7 @@ I.link = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="cu
 /* ===== مجالات التقويم المدرسي ومعاييره ومؤشراته (التعليم العام) =====
    النصوص منقولة من شرح المؤشرات المنشور، وتُراجع على الدليل الرسمي المعتمد لدى المدرسة. */
 const FW = [
-  { id: '1', n: 'الإدارة المدرسية', c: '#1E6F68', st: [
+  { id: '1', n: 'الإدارة المدرسية', c: '#1A9E97', st: [
     { id: '1-1', n: 'التخطيط', ind: [
       ['1-1-1-1', 'تضع المدرسة خطة تشغيلية شاملة وفق أهداف تطويرية محددة.'],
       ['1-1-1-2', 'تتابع المدرسة تنفيذ خطتها التشغيلية، وتطورها بما يضمن تحقيق أهدافها.']] },
@@ -379,7 +404,7 @@ const FW = [
     { id: '1-5', n: 'حقوق المتعلم وحمايته', ind: [
       ['1-5-1-1', 'تلتزم المدرسة بالمحافظة على حقوق المتعلمين، وحمايتهم.'],
       ['1-5-1-2', 'توفر المدرسة مناخًا آمنًا للتعلم والنمو نفسيًّا واجتماعيًّا.']] }] },
-  { id: '2', n: 'التعليم والتعلم', c: '#C9A15A', st: [
+  { id: '2', n: 'التعليم والتعلم', c: '#E8962E', st: [
     { id: '2-1', n: 'بناء خبرات التعلم', ind: [
       ['2-1-1-1', 'توفر المدرسة فرصًا متكافئة للتعلم تلبي احتياجات المتعلمين، ومنهم ذوو الإعاقة والموهوبون.'],
       ['2-1-1-2', 'تدعم المدرسة تنفيذ المناهج بما يحقق نواتج التعلم المستهدفة.'],
@@ -395,7 +420,7 @@ const FW = [
       ['2-2-1-2', 'تطبق المدرسة أساليب وأدوات متنوعة لتقويم نواتج التعلم المستهدفة في مناهج التعليم.'],
       ['2-2-1-3', 'تحلل المدرسة نتائج التقويم، وتوظفها في تحسين عمليات التعليم والتعلم والتقويم.'],
       ['2-2-1-4', 'تقدم المدرسة التغذية الراجعة للمتعلمين وأولياء أمورهم، وتتابع تقدمهم بشكل مستمر.']] }] },
-  { id: '3', n: 'نواتج التعلم', c: '#6C63B5', st: [
+  { id: '3', n: 'نواتج التعلم', c: '#7C6CF0', st: [
     { id: '3-1', n: 'التحصيل التعليمي', ind: [
       ['3-1-1-1', 'يحقق المتعلمون نتائج مرتفعة في مجال القراءة وفقًا للاختبارات الوطنية.'],
       ['3-1-1-2', 'يحقق المتعلمون نتائج مرتفعة في مجال الرياضيات وفقًا للاختبارات الوطنية.'],
@@ -411,7 +436,7 @@ const FW = [
       ['3-2-1-5', 'يلتزم المتعلمون بقواعد السلوك والانضباط المدرسي.'],
       ['3-2-1-6', 'يظهر المتعلمون الاستقلالية والقدرة على التعلم الذاتي.'],
       ['3-2-1-7', 'يظهر المتعلمون اعتزازًا بثقافتهم واحترامًا للتنوع الثقافي في المجتمع.']] }] },
-  { id: '4', n: 'البيئة المدرسية', c: '#D0745A', st: [
+  { id: '4', n: 'البيئة المدرسية', c: '#EF6F62', st: [
     { id: '4-1', n: 'المبنى المدرسي', ind: [
       ['4-1-1-1', 'توفر المدرسة مبنى تعليميًّا يستوفي المواصفات والاشتراطات المعتمدة من حيث النوع والخدمات المساندة.'],
       ['4-1-1-2', 'تنظيم مبنى المدرسة ملائم لعدد المتعلمين وخصائص المرحلة العمرية، ومنهم ذوو الإعاقة.'],
@@ -546,11 +571,9 @@ addEventListener('hashchange', render);
 
 /* ---------- البوابة ---------- */
 function gate() {
-  document.body.innerHTML = `<div class="gate"><section class="gate-l"><div class="brand">${MARK()}<div><b>شاهِد</b><small>منصة شواهد التقويم المدرسي</small></div></div>
-   <h1>الإنجاز يُرى<br>حين يُوثَّق</h1><p class="lede">شواهد التقويم المدرسي في مكان واحد.</p>
-   <p>تجمع المنصة شواهد المدرسة وتصنفها حسب مجالات التقويم المدرسي الأربعة ومعاييرها ومؤشراتها، وتبيّن المؤشرات التي ما زالت تحتاج إلى شواهد.</p>
-   <div class="gate-feat">${FW.map(d => `<span>${d.n}</span>`).join('')}</div>
-   <div class="gate-art" aria-hidden="true"><div class="ga c1"><span class="chip lv3">3 شواهد</span><b>2-1-1-3 تنويع الاستراتيجيات</b><i></i><i class="s"></i></div><div class="ga c2"><span class="chip lv3">شاهدان</span><b>2-2-1-3 تحليل نتائج التقويم</b><i></i><i class="s"></i></div><div class="ga c3"><span class="chip lv1">بلا شواهد</span><b>1-3-1-3 الشراكة المجتمعية</b><i></i><i class="s"></i></div></div>
+  document.body.innerHTML = `<div class="gate"><section class="gate-l"><div class="brand">${MARK()}<div><b>شاهِد</b><small>شواهد التقويم المدرسي</small></div></div>
+   <h1>شواهد مدرستكِ<br>مرتبة حسب المؤشرات</h1>
+   <div class="dtiles">${FW.map((d, k) => `<div class="dtile" style="--c:${d.c}"><span class="dti">${I[['admin', 'teach', 'target', 'layers'][k]]}</span><b>${d.n}</b><small>${d.st.length} معايير · ${IND.filter(i => i.dom === d.id).length} مؤشرًا</small></div>`).join('')}</div>
    <div class="gate-sig">تصميم: Research by Eman</div></section>
    <section class="gate-r"><h2>الدخول</h2><p>اختاري نوع الحساب.</p>
    <button class="rolec p" data-r="p"><span class="ri">${I.crown}</span><span><b>المديرة</b><small>عرض الشواهد مصنفة حسب المؤشرات، ومتابعة اكتمالها، وطباعتها</small></span><span class="go">←</span></button>
@@ -564,7 +587,7 @@ function gate() {
 const VIEWS = {};
 VIEWS.dash = pg => {
   const all = cover(IND), gaps = IND.filter(i => !has1(i.code)), week = D.E.filter(e => Date.now() - e.at < 7 * 864e5).length, latest = [...D.E].sort((a, b) => b.at - a.at).slice(0, 6);
-  pg.innerHTML = `<section class="hello"><div><small>${greet()}</small><h2>${PRN.name}</h2><p>لـ${all}% من مؤشرات التقويم المدرسي شواهد مرفوعة، وما زال ${gaps.length} مؤشرًا يحتاج إلى شواهد.</p></div><blockquote>${QUOTE}</blockquote></section>
+  pg.innerHTML = `<section class="hello"><div><small>${greet()}</small><h2>${PRN.name}</h2><p>لـ${all}% من المؤشرات شواهد، وبقي ${gaps.length} مؤشرًا بلا شواهد.</p></div></section>
    <div class="kpis"><div class="kpi">${KI('target', '#1E6F68')}<b>${all}%</b><span>مؤشرات لها شواهد</span></div><div class="kpi">${KI('file', '#6C63B5')}<b>${D.E.length}</b><span>إجمالي الشواهد</span></div><div class="kpi">${KI('gap', '#D0745A')}<b>${gaps.length}</b><span>مؤشرات بلا شواهد</span></div><div class="kpi">${KI('plus', '#C9A15A')}<b>${week}</b><span>شواهد هذا الأسبوع</span></div></div>
    <div class="doms">${FW.map(d => { const l = IND.filter(i => i.dom === d.id); return `<a class="dom" href="#ind/${d.id}" style="--c:${d.c}">${ring(cover(l), d.c)}<div><b>${d.n}</b><small>${d.st.length} معايير · ${l.length} مؤشرًا</small><small>${D.E.filter(e => INDX[e.code].dom === d.id).length} شاهدًا · ${l.filter(i => !has1(i.code)).length} بلا شواهد</small></div></a>`; }).join('')}</div>
    <div class="cols"><div class="card"><h3>خريطة المؤشرات<span class="x muted">اضغطي على أي مؤشر لعرض شواهده</span></h3>${FW.map(d => `<div class="hmd"><b style="color:${d.c}">${d.n}</b>${d.st.map(s => `<div class="hms"><small>${s.n}</small><div class="hm">${s.ind.map(([c, t]) => `<button class="hc ${has1(c) ? 'ok' : 'none'}" data-i="${c}" title="${c}: ${esc(t)}">${cd(c)}<em>${evOf(c).length || ''}</em></button>`).join('')}</div></div>`).join('')}</div>`).join('')}<div class="legend"><span class="lg ok">له شواهد</span><span class="lg none">بلا شواهد</span></div></div>
@@ -627,7 +650,7 @@ function indModal(code) {
 /* ---------- شواهدي ---------- */
 VIEWS.mine = pg => {
   const isA = S.role === 'a', u = isA ? ADM : { name: T(S.tid).name, c: T(S.tid).c }, l = myE(), mi = myInd(), gaps = mi.filter(i => !has1(i.code));
-  pg.innerHTML = `<section class="hello"><div style="display:flex;gap:14px;align-items:center">${av(u)}<div><small>${greet()}</small><h2>${u.name}</h2><p>${isA ? 'شواهد الإدارة' : 'معلمة ' + T(S.tid).subj} · ${mi.length} مؤشرًا مرتبطًا بكِ</p></div></div><blockquote>${QUOTE}</blockquote></section>
+  pg.innerHTML = `<section class="hello"><div style="display:flex;gap:14px;align-items:center">${av(u)}<div><small>${greet()}</small><h2>${u.name}</h2><p>${isA ? 'شواهد الإدارة' : 'معلمة ' + T(S.tid).subj} · ${mi.length} مؤشرًا مرتبطًا بكِ</p></div></div></section>
    <div class="kpis"><div class="kpi">${KI('file', '#1E6F68')}<b>${l.length}</b><span>شواهدي</span></div><div class="kpi">${KI('target', '#6C63B5')}<b>${new Set(l.map(e => e.code)).size}</b><span>مؤشرات أضفت لها</span></div><div class="kpi">${KI('gap', '#D0745A')}<b>${gaps.length}</b><span>مؤشرات مرتبطة بي بلا شواهد</span></div><div class="kpi">${KI('layers', '#C9A15A')}<b>${cover(IND)}%</b><span>اكتمال شواهد المدرسة</span></div></div>
    <div class="toolbar"><button class="btn br" id="add">${I.plus} إضافة شاهد</button><button class="btn gh" id="pr">${I.print} طباعة شواهدي</button></div>
    ${gaps.length ? `<div class="card" style="margin-bottom:14px"><h3>مؤشرات مرتبطة بكِ ما زالت بلا شواهد</h3><div class="hm">${gaps.map(i => `<button class="hc none" data-i="${i.code}" title="${esc(i.t)}">${cd(i.code)}</button>`).join('')}</div></div>` : ''}
