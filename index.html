@@ -512,7 +512,7 @@ const INDX = Object.fromEntries(IND.map(i => [i.code, i]));
 /* ===== شاهِد: شواهد التقويم المدرسي ===== */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEY = 'shahid-v4';
+const KEY = 'shahid-v5';
 const cd = c => '\u2066' + c + '\u2069';
 const MARK = (s = 46) => `<svg class="mark" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#C9A15A"/><path d="M15 11h13l6 6v20H15z" fill="#fff"/><path d="M28 11v6h6" fill="none" stroke="#C9A15A" stroke-width="1.6"/><path d="M19.5 27l3.5 3.5 6.5-7" fill="none" stroke="#1E6F68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -542,6 +542,7 @@ function seed() {
   const T_ = NAMES.map((n, i) => ({ id: i + 1, name: n, subj: SUBJ[i], c: AVC[i % AVC.length] }));
   const E = []; let eid = 1;
   const add = (by, code, title, age) => E.push({ id: eid++, by, code, title, type: pick(['img', 'pdf', 'doc', 'img', 'srv']), desc: 'وصف موجز للتنفيذ والفئة المستهدفة والنتائج الملاحظة.', file: pick(['الشاهد.pdf', 'صور-التنفيذ.zip', 'التقرير.pdf', 'الخطة.docx']), link: '', at: now - age * day });
+  if (true) return { T: T_, E: [], NT: [], eid: 1 };
   T_.forEach((t, i) => {
     const n = 2 + Math.floor(rnd() * 4);
     for (let k = 0; k < n; k++) { const ind = pick(IND.filter(x => OWN(x.code) !== 'a' && (OWN(x.code) === 't' || OWN(x.code) === t.subj) && POOL[x.st])); add('t' + t.id, ind.code, pick(POOL[ind.st]), Math.floor(rnd() * 50) + 1); }
@@ -586,7 +587,7 @@ const canEdit = e => S.role === 'p' || e.by === me();
 const greet = () => new Date().getHours() < 12 ? 'صباح الخير' : 'مساء الخير';
 const QUOTE = '«الإنجاز يُرى حين يُوثَّق»';
 const KI = (ic, c) => `<span class="ki" style="--k:${c}">${I[ic]}</span>`;
-const ring = (v, c, sz = 64) => { const R = sz / 2 - 6, L = 2 * Math.PI * R; return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz / 2}" cy="${sz / 2}" r="${R}" fill="none" stroke="#E6EEEC" stroke-width="7"/><circle cx="${sz / 2}" cy="${sz / 2}" r="${R}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L * v / 100} ${L}" transform="rotate(-90 ${sz / 2} ${sz / 2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${sz / 4.2}" font-weight="800" fill="#23343A">${v}%</text></svg>`; };
+const ring = (v, c, sz = 64) => { const R = sz / 2 - 6, L = 2 * Math.PI * R; return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz / 2}" cy="${sz / 2}" r="${R}" fill="none" stroke="#E6EEEC" stroke-width="7"/><circle cx="${sz / 2}" cy="${sz / 2}" r="${R}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L * v / 100} ${L}" opacity="${v ? 1 : 0}" opacity="${v ? 1 : 0}" transform="rotate(-90 ${sz / 2} ${sz / 2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${sz / 4.2}" font-weight="800" fill="#23343A">${v}%</text></svg>`; };
 function toast(t) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
 function phone(title, text) {
   const e = document.createElement('div'); e.className = 'phone'; e.setAttribute('role', 'status');
@@ -649,7 +650,7 @@ VIEWS.dash = pg => {
    <div class="kpis k5"><div class="kpi">${KI('target', '#14837D')}<b>${all}%</b><span>نسبة الإنجاز</span></div>${LVK.map(k => `<div class="kpi" style="--kc:${LV[k][1]}"><span class="kdot"></span><b>${c[k]}</b><span>${LV[k][0]}</span></div>`).join('')}</div>
    <div class="doms">${FW.map(d => { const l = IND.filter(i => i.dom === d.id); return `<a class="dom" href="#rep/${d.id}" style="--c:${d.c}">${ring(pct(l), d.c)}<div style="flex:1"><b>${d.n}</b><small>${d.st.length === 2 ? 'معياران' : d.st.length + ' معايير'} · ${l.length} مؤشرًا</small>${stack(l)}</div></a>`; }).join('')}</div>
    <div class="cols"><div class="card"><h3>خريطة الإنجاز حسب المعايير<span class="x muted">كل مربع مؤشر، اضغطي عليه لعرض شواهده</span></h3>${FW.map(d => `<div class="mapd"><b style="color:${d.c}">${d.n}</b>${d.st.map(st => { const l = IND.filter(i => i.st === st.id), f = l.filter(i => lvl(i.code) === 'full').length; return `<div class="mapr"><span class="mn">${st.n}</span>${blocks(st)}<span class="mc">${f} من ${l.length} مكتمل</span></div>`; }).join('')}</div>`).join('')}${legend()}</div>
-   <div class="grid"><div class="card"><h3>أحدث الشواهد<a class="x lnk" href="#all">عرض الكل</a></h3>${latest.map(eRow).join('')}</div>
+   <div class="grid"><div class="card"><h3>أحدث الشواهد<a class="x lnk" href="#all">عرض الكل</a></h3>${latest.map(eRow).join('') || '<div class="empty">لم تُرفع شواهد بعد.</div>'}</div>
     <div class="card"><h3>لم يُنجز بعد<a class="x lnk" href="#rep">التقرير</a></h3>${IND.filter(i => lvl(i.code) === 'none').slice(0, 6).map(i => `<button class="q gq" data-i="${i.code}"><span class="cat-ic" style="background:#FBE3E0;color:#D9473C">${I.gap}</span><div><b>${i.sn}</b><small>${esc(i.t)}</small></div></button>`).join('') || '<div class="empty">لا توجد مؤشرات بلا شواهد.</div>'}</div></div></div>`;
   bindRows(pg); $$('[data-i]', pg).forEach(b => b.onclick = () => indModal(b.dataset.i));
 };
@@ -689,7 +690,7 @@ function exportXls(dom, st) {
 
 /* ---------- كل الشواهد ---------- */
 VIEWS.all = pg => {
-  pg.innerHTML = `<div class="toolbar"><label class="search">${I.search}<input id="q" placeholder="ابحثي بعنوان الشاهد أو رقم المؤشر أو اسم المعلمة" aria-label="بحث"></label><select id="fd" aria-label="المجال"><option value="">كل المجالات</option>${FW.map(d => `<option value="${d.id}">${d.n}</option>`).join('')}</select><select id="fy" aria-label="النوع"><option value="">كل الأنواع</option>${Object.entries(TYPES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div><div class="card" id="al"></div>${S.role === 'p' ? '<div style="margin-top:14px"><button class="btn gh sm" id="clr">حذف الشواهد التجريبية والبدء من جديد</button></div>' : ''}`;
+  pg.innerHTML = `<div class="toolbar"><label class="search">${I.search}<input id="q" placeholder="ابحثي بعنوان الشاهد أو رقم المؤشر أو اسم المعلمة" aria-label="بحث"></label><select id="fd" aria-label="المجال"><option value="">كل المجالات</option>${FW.map(d => `<option value="${d.id}">${d.n}</option>`).join('')}</select><select id="fy" aria-label="النوع"><option value="">كل الأنواع</option>${Object.entries(TYPES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div><div class="card" id="al"></div>`;
   const draw = () => { const q = $('#q').value.trim(), fd = $('#fd').value, fy = $('#fy').value; const L = [...D.E].filter(e => (!fd || INDX[e.code].dom === fd) && (!fy || e.type === fy) && (!q || e.title.includes(q) || e.code.includes(q) || who(e.by).name.includes(q))).sort((a, b) => b.at - a.at); $('#al').innerHTML = `<h3>${L.length} شاهدًا</h3>` + (L.map(eRow).join('') || '<div class="empty">لا نتائج.</div>'); bindRows($('#al')); };
   ['q', 'fd', 'fy'].forEach(i => $('#' + i).oninput = draw); draw();
   const clr = $('#clr'); if (clr) clr.onclick = () => { if (!clr.dataset.sure) { clr.dataset.sure = 1; clr.textContent = 'تأكيد: حذف كل الشواهد'; clr.style.background = '#D9473C'; clr.style.color = '#fff'; return; } D.E = []; D.NT = []; save(); render(); toast('حُذفت الشواهد، والمنصة جاهزة للبدء'); };
