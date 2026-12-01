@@ -347,6 +347,7 @@ body{background:radial-gradient(900px 420px at 100% -5%,#DDF5F1 0,transparent 60
 .hc.ok{background:#D4F2EB;color:#0F6E69}.hc.none{background:#FFE3DE;color:#B4453A}
 .dsec>h3::before{border-radius:6px}
 @media (max-width:980px){.dtiles{grid-template-columns:1fr 1fr}.gate h1{margin-top:28px}}
+.gate .lede{color:#3F7470;font-weight:700;margin:-12px 0 22px}
 </style></head><body><script>const I = {
   dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.3 0 4 1.5 4.6 4"/></svg>',
@@ -571,9 +572,9 @@ addEventListener('hashchange', render);
 
 /* ---------- البوابة ---------- */
 function gate() {
-  document.body.innerHTML = `<div class="gate"><section class="gate-l"><div class="brand">${MARK()}<div><b>شاهِد</b><small>شواهد التقويم المدرسي</small></div></div>
-   <h1>شواهد مدرستكِ<br>مرتبة حسب المؤشرات</h1>
-   <div class="dtiles">${FW.map((d, k) => `<div class="dtile" style="--c:${d.c}"><span class="dti">${I[['admin', 'teach', 'target', 'layers'][k]]}</span><b>${d.n}</b><small>${d.st.length} معايير · ${IND.filter(i => i.dom === d.id).length} مؤشرًا</small></div>`).join('')}</div>
+  document.body.innerHTML = `<div class="gate"><section class="gate-l"><div class="brand">${MARK()}<div><b>شاهِد</b><small>التقويم المدرسي</small></div></div>
+   <h1>منصة شواهد<br>التقويم المدرسي</h1><p class="lede">العام الدراسي ${(() => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { year: 'numeric' }).format(Date.now()); } catch (e) { return '1448 هـ'; } })()}</p>
+   <div class="dtiles">${FW.map((d, k) => `<div class="dtile" style="--c:${d.c}"><span class="dti">${I[['admin', 'teach', 'target', 'layers'][k]]}</span><b>${d.n}</b><small>${d.st.length === 2 ? "معياران" : d.st.length + " معايير"} · ${IND.filter(i => i.dom === d.id).length} مؤشرًا</small></div>`).join('')}</div>
    <div class="gate-sig">تصميم: Research by Eman</div></section>
    <section class="gate-r"><h2>الدخول</h2><p>اختاري نوع الحساب.</p>
    <button class="rolec p" data-r="p"><span class="ri">${I.crown}</span><span><b>المديرة</b><small>عرض الشواهد مصنفة حسب المؤشرات، ومتابعة اكتمالها، وطباعتها</small></span><span class="go">←</span></button>
@@ -589,7 +590,7 @@ VIEWS.dash = pg => {
   const all = cover(IND), gaps = IND.filter(i => !has1(i.code)), week = D.E.filter(e => Date.now() - e.at < 7 * 864e5).length, latest = [...D.E].sort((a, b) => b.at - a.at).slice(0, 6);
   pg.innerHTML = `<section class="hello"><div><small>${greet()}</small><h2>${PRN.name}</h2><p>لـ${all}% من المؤشرات شواهد، وبقي ${gaps.length} مؤشرًا بلا شواهد.</p></div></section>
    <div class="kpis"><div class="kpi">${KI('target', '#1E6F68')}<b>${all}%</b><span>مؤشرات لها شواهد</span></div><div class="kpi">${KI('file', '#6C63B5')}<b>${D.E.length}</b><span>إجمالي الشواهد</span></div><div class="kpi">${KI('gap', '#D0745A')}<b>${gaps.length}</b><span>مؤشرات بلا شواهد</span></div><div class="kpi">${KI('plus', '#C9A15A')}<b>${week}</b><span>شواهد هذا الأسبوع</span></div></div>
-   <div class="doms">${FW.map(d => { const l = IND.filter(i => i.dom === d.id); return `<a class="dom" href="#ind/${d.id}" style="--c:${d.c}">${ring(cover(l), d.c)}<div><b>${d.n}</b><small>${d.st.length} معايير · ${l.length} مؤشرًا</small><small>${D.E.filter(e => INDX[e.code].dom === d.id).length} شاهدًا · ${l.filter(i => !has1(i.code)).length} بلا شواهد</small></div></a>`; }).join('')}</div>
+   <div class="doms">${FW.map(d => { const l = IND.filter(i => i.dom === d.id); return `<a class="dom" href="#ind/${d.id}" style="--c:${d.c}">${ring(cover(l), d.c)}<div><b>${d.n}</b><small>${d.st.length === 2 ? "معياران" : d.st.length + " معايير"} · ${l.length} مؤشرًا</small><small>${D.E.filter(e => INDX[e.code].dom === d.id).length} شاهدًا · ${l.filter(i => !has1(i.code)).length} بلا شواهد</small></div></a>`; }).join('')}</div>
    <div class="cols"><div class="card"><h3>خريطة المؤشرات<span class="x muted">اضغطي على أي مؤشر لعرض شواهده</span></h3>${FW.map(d => `<div class="hmd"><b style="color:${d.c}">${d.n}</b>${d.st.map(s => `<div class="hms"><small>${s.n}</small><div class="hm">${s.ind.map(([c, t]) => `<button class="hc ${has1(c) ? 'ok' : 'none'}" data-i="${c}" title="${c}: ${esc(t)}">${cd(c)}<em>${evOf(c).length || ''}</em></button>`).join('')}</div></div>`).join('')}</div>`).join('')}<div class="legend"><span class="lg ok">له شواهد</span><span class="lg none">بلا شواهد</span></div></div>
    <div class="grid"><div class="card"><h3>أحدث الشواهد<a class="x lnk" href="#all">عرض الكل</a></h3>${latest.map(eRow).join('')}</div>
     <div class="card"><h3>مؤشرات تحتاج إلى شواهد</h3>${gaps.slice(0, 6).map(i => `<button class="q gq" data-i="${i.code}"><span class="cat-ic" style="background:#F7E1DD;color:#93372C">${I.gap}</span><div><b>${cd(i.code)} · ${i.sn}</b><small>${esc(i.t)}</small></div></button>`).join('') || '<div class="empty">لكل المؤشرات شواهد.</div>'}</div>
